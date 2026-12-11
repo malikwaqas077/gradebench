@@ -32,6 +32,24 @@ The flag cuts were chosen with this whole set in view, including the cards repor
 
 Identification 8/8. The title read agrees with the match 8/8. Corner, edge and surface flags: F1 1.00. Those three are perfect because the detector was built for this painted wear, not because it has seen a grader's tray. The train split, 24 photographs, is the same shape: centring error 0.54 points against 7.11 for 50/50.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[React desk<br/>ui/src] -->|REST| API[FastAPI<br/>api.py]
+  API --> P[pipeline.py]
+  P --> G[geometry.py<br/>find, square, margins]
+  P --> D[defects.py<br/>whitening, rub]
+  P --> I[identify.py<br/>ORB match]
+  P --> O[ocr_read.py<br/>RapidOCR]
+  P --> POL[policy.py<br/>Ace bands, OC]
+  API --> S[(store.py<br/>grader decisions)]
+  API --> L[label.py<br/>draft label]
+  API --> E[explain.py<br/>capped note]
+```
+
+Measurement, policy and storage are separate modules, so Ace's own rules or a calibrated stage can replace one layer without touching the others. FastAPI + React was chosen because grading is a desk workflow: one card, the figures, and an override a grader saves, which a notebook-style dashboard does not do well.
+
 ## Flow
 
 ```
@@ -56,6 +74,12 @@ cd ui && npm ci && npm run build && cd ..
 ```
 
 Open http://127.0.0.1:8511/gradebench/
+
+Or with Docker:
+
+```bash
+docker compose up --build
+```
 
 ```bash
 .venv/bin/pytest -q
