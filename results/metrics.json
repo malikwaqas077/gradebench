@@ -1,0 +1,23 @@
+{
+  "train": {
+    "photos": 24,
+    "centring_mae_pct": 0.54,
+    "fifty_fifty_mae_pct": 7.11,
+    "identification": "24/24",
+    "ocr_agrees": "24/24",
+    "corner_f1": 1.0,
+    "edge_f1": 1.0,
+    "surface_f1": 1.0
+  },
+  "holdout": {
+    "photos": 8,
+    "centring_mae_pct": 0.63,
+    "fifty_fifty_mae_pct": 8.29,
+    "identification": "8/8",
+    "ocr_agrees": "8/8",
+    "corner_f1": 1.0,
+    "edge_f1": 1.0,
+    "surface_f1": 1.0
+  },
+  "note": "Stand-in cards only. Wear and off-centre print are synthetic. The flag cuts were chosen with this set in view, including the hold-out cards. Centring error is mean absolute error on the four side percentages, against a guess of 50/50."
+}

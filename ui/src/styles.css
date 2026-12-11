@@ -1,0 +1,194 @@
+:root {
+  color: #f3eee6;
+  background: #141210;
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 380;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #2a2118 0%, transparent 55%),
+    #141210;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+
+button {
+  background: transparent;
+  border: 1px solid #4a4036;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+button.on, button.primary {
+  background: #e08a45;
+  color: #1a120c;
+  border-color: #e08a45;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: end;
+  padding: 1.4rem 1.6rem 0.6rem;
+}
+
+.mark {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.8rem;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.sub, .meta, .scale, .standin { color: #b3a79a; }
+
+.sub { margin: 0.2rem 0 0; max-width: 38rem; }
+
+nav { display: flex; gap: 0.4rem; }
+
+.wrap, .desk { padding: 0.6rem 1.6rem 3rem; }
+
+h1, h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 1.7rem; margin: 0 0 0.3rem; }
+h2 { font-size: 1.15rem; margin: 1.1rem 0 0.35rem; }
+
+.start p { margin-top: 0; color: #b3a79a; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.grid.featured { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); margin-bottom: 1.6rem; }
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1c1916;
+  border: 1px solid #3a332c;
+}
+
+.tile img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #2a241e; }
+.tile-name { padding: 0.65rem 0.75rem 0; font-family: "Fraunces", Georgia, serif; }
+.tile-blurb { padding: 0.15rem 0.75rem 0.8rem; color: #b3a79a; font-size: 0.92rem; }
+
+.rowhead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.upload input { display: block; margin-top: 0.35rem; }
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(280px, 1.1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.stage, .sheet {
+  background: #1c1916;
+  border: 1px solid #3a332c;
+  border-radius: 16px;
+  padding: 0.9rem;
+}
+
+.card { width: 100%; border-radius: 10px; background: #2a241e; }
+
+.stage-bar, .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.sheet h1 { margin-top: 0.2rem; }
+
+.bar { margin: 0.35rem 0; }
+.bar span { display: block; font-size: 0.92rem; }
+.bar i {
+  display: block;
+  height: 8px;
+  background: #2e2924;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.bar b { display: block; height: 100%; background: #e08a45; }
+
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0.35rem;
+  align-items: center;
+  background: #141210;
+  border-radius: 12px;
+  padding: 0.45rem 0.55rem;
+}
+
+.step span { text-transform: capitalize; }
+
+.verdict { font-size: 1.15rem; }
+.verdict strong { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; }
+.verdict span { display: block; color: #b3a79a; font-size: 0.95rem; }
+
+.note { display: block; margin-top: 0.6rem; }
+.note textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  background: #141210;
+  border: 1px solid #4a4036;
+  border-radius: 10px;
+  padding: 0.55rem;
+}
+
+.grader-note {
+  background: #f6f0e4;
+  color: #1c1916;
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+.error {
+  margin: 0.6rem 1.6rem;
+  padding: 0.6rem 0.8rem;
+  background: #3a221c;
+  border-radius: 10px;
+}
+
+.waiting { font-family: "Fraunces", Georgia, serif; font-size: 1.4rem; }
+
+.label-page { max-width: 460px; }
+.slab { width: 100%; margin: 1rem 0; }
+
+.log { list-style: none; padding: 0; display: grid; gap: 0.8rem; }
+.log li {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  background: #1c1916;
+  border-radius: 14px;
+  padding: 0.6rem;
+}
+.log img { width: 100%; }
+
+.limits { padding-left: 1.1rem; }
+.limits li { margin: 0.45rem 0; }
+
+@media (max-width: 800px) {
+  .top, .rowhead, .desk, .log li { display: block; }
+  nav { margin-top: 0.8rem; }
+  .log img { max-width: 220px; }
+}

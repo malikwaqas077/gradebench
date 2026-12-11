@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: Build the desk
+        working-directory: ui
+        run: npm ci && npm run build
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gradebench .
+      - name: Health check
+        run: |
+          docker run -d -p 8511:8511 --name gradebench gradebench
+          for i in $(seq 1 40); do curl -sf localhost:8511/gradebench/api/health && exit 0; sleep 2; done
+          docker logs gradebench
+          exit 1
