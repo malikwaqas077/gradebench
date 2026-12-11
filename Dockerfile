@@ -11,7 +11,10 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+ # rapidocr pulls in the GUI build of OpenCV; keep only the headless one
+ && pip uninstall -y opencv-python \
+ && pip install --no-cache-dir --force-reinstall --no-deps opencv-python-headless
 COPY gradebench ./gradebench
 COPY --from=ui /ui/dist ./ui/dist
 ENV GRADEBENCH_ROOT_PATH=/gradebench
