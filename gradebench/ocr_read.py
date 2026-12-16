@@ -16,7 +16,7 @@ import numpy as np
 def _engine():
     from rapidocr_onnxruntime import RapidOCR
 
-    return RapidOCR()
+    return RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1)
 
 
 def read_title(card_bgr: np.ndarray, margins: dict) -> dict:

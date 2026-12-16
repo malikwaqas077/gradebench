@@ -3,6 +3,4 @@ services:
     build: .
     ports:
       - "8511:8511"
-    environment:
-      - XAI_API_KEY=${XAI_API_KEY:-}
     restart: unless-stopped
